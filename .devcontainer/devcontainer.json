@@ -1,0 +1,65 @@
+{
+  "name": "ha-aina-dev",
+  "build": { "dockerfile": "Dockerfile" },
+
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "remoteUser": "vscode",
+
+  "initializeCommand": "mkdir -p ${localEnv:HOME}/.agents",
+
+  "mounts": [
+    "source=venv-${devcontainerId},target=/workspace/.venv,type=volume",
+
+    // Caches shared by all your devcontainers
+    "source=uv-cache,target=/home/vscode/.cache/uv,type=volume",
+    "source=uv-python,target=/home/vscode/.local/share/uv/python,type=volume",
+
+    // Agents: login + history per tool (shared by all containers), personal config from host
+    "source=claude-code-config,target=/home/vscode/.claude,type=volume",
+    "source=codex-home,target=/home/vscode/.codex,type=volume",
+    "source=${localEnv:HOME}/.agents,target=/home/vscode/.agents,type=bind",
+
+    "source=gh-config,target=/home/vscode/.config/gh,type=volume"
+  ],
+
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  // Dev Home Assistant from scripts/develop
+  "forwardPorts": [8123],
+  "portsAttributes": { "8123": { "label": "Home Assistant", "onAutoForward": "notify" } },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "openai.chatgpt",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "github.vscode-pull-request-github"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/workspace/.venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "python.testing.pytestEnabled": true,
+        "files.eol": "\n",
+        "files.trimTrailingWhitespace": true,
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll.ruff": "explicit"
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,6 +9,14 @@ updates:
     cooldown:
       default-days: 3
 
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "weekly"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 3
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -17,7 +25,7 @@ updates:
     cooldown:
       default-days: 3
 
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "daily"
@@ -25,5 +33,6 @@ updates:
     cooldown:
       default-days: 3
     ignore:
-      # Dependabot should not update Home Assistant as that should match the homeassistant key in hacs.json
+      # Bumped by hand, together, to match the homeassistant key in hacs.json (see AGENTS.md).
       - dependency-name: "homeassistant"
+      - dependency-name: "pytest-homeassistant"

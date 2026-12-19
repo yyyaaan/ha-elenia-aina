@@ -1,0 +1,65 @@
+[project]
+name = "ha-elenia-aina"
+version = "0.1.0"
+description = "Home Assistant custom integration for Elenia Aina electricity data"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14.2"
+dependencies = []
+
+[dependency-groups]
+# homeassistant and pytest-homeassistant must move together (and with hacs.json); see AGENTS.md.
+ha = [
+    "homeassistant==2026.12.2",
+    "pytest-homeassistant==2026.12.2",
+]
+lint = [
+    "ruff==0.17.8",
+]
+dev = [
+    { include-group = "ha" },
+    { include-group = "lint" },
+    "colorlog==6.12.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+# Based on https://github.com/home-assistant/core/blob/dev/pyproject.toml
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN401", # Dynamically typed expressions (typing.Any) are disallowed
+    "D203",   # no-blank-line-before-class (incompatible with formatter)
+    "D212",   # multi-line-summary-first-line (incompatible with formatter)
+    "COM812", # incompatible with formatter
+    "ISC001", # incompatible with formatter
+    "CPY001", # no per-file copyright headers
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",    # assert
+    "PLR2004", # magic values in assertions
+    "SLF001",  # private access in tests
+]
+
+[tool.ruff.lint.flake8-pytest-style]
+fixture-parentheses = false
+
+[tool.ruff.lint.pyupgrade]
+keep-runtime-typing = true
+
+[tool.ruff.lint.mccabe]
+max-complexity = 25

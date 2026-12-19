@@ -16,3 +16,7 @@ coverage.xml
 # Home Assistant configuration
 config/*
 !config/configuration.yaml
+
+# Local planning notes (personal; distilled into AGENTS.md)
+.notes/
+
