@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.aina.api import AinaApiClientAuthenticationError
@@ -32,6 +33,10 @@ async def test_setup_and_unload(
     assert [e.domain for e in entities] == ["sensor"]
     assert entities[0].platform == DOMAIN
     assert hass.states.get(entities[0].entity_id).state == "sample"
+
+    device = dr.async_get(hass).async_get(entities[0].device_id)
+    assert device.name == "Elenia"
+    assert device.manufacturer == "Elenia"
 
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     assert config_entry.state is ConfigEntryState.NOT_LOADED

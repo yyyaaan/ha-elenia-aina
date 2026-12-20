@@ -20,3 +20,6 @@ config/*
 # Local planning notes (personal; distilled into AGENTS.md)
 .notes/
 
+
+# Local secrets (e.g. .env.aina with Aina credentials for live probes)
+.env*

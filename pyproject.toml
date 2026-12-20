@@ -24,6 +24,18 @@ dev = [
 
 [tool.uv]
 package = false
+# Match homeassistant's package_constraints.txt, which HA enforces at runtime; checked by scripts/check-ha-constraints.
+constraint-dependencies = [
+    "bleak==3.0.2",
+    "bluetooth-auto-recovery==1.6.4",
+    "boto3==1.43.117",
+    "botocore==1.43.117",
+    "cffi==2.0.0",
+    "charset-normalizer==3.4.3",
+    "grpcio==1.83.1",
+    "habluetooth==7.2.1",
+    "httpx==0.28.1",
+]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

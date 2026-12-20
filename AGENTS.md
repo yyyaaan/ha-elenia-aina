@@ -10,7 +10,7 @@ Custom integration, domain `aina`, name "Elenia Aina", for electricity data from
 - `custom_components/aina/`: the integration. `tests/`: pytest suite. `config/`: dev HA config dir (only `configuration.yaml` is tracked).
 - Python 3.14 (`requires-python >=3.14.2`, as HA requires), managed with uv. No `requirements*.txt`; everything is in `pyproject.toml` and `uv.lock`, which is committed.
 - Dependency groups: `ha` (Home Assistant and its test package), `lint` (ruff), `dev` (both plus colorlog; uv's default group).
-- `scripts/setup` (`uv sync`), `scripts/develop` (HA on :8123 with `custom_components/` on `PYTHONPATH`), `scripts/lint`, `scripts/test` (pytest, args passed through).
+- `scripts/setup` (`uv sync`), `scripts/develop` (HA on :8123 with `custom_components/` on `PYTHONPATH`), `scripts/lint`, `scripts/test` (pytest, args passed through), `scripts/check-ha-constraints` (lock vs HA's runtime pins; also in CI).
 - CI (`.github/workflows/`): `lint.yml` (ruff check and format), `test.yml` (pytest), `validate.yml` (hassfest and HACS validation). Actions are pinned by commit SHA with the tag in a comment. Dependabot is the only update bot.
 - Ruff config is in `pyproject.toml`, `select = ["ALL"]` with a few ignores, based on HA core.
 
@@ -27,7 +27,10 @@ Custom integration, domain `aina`, name "Elenia Aina", for electricity data from
 
 1. Set the same version for `homeassistant` and `pytest-homeassistant` in the `ha` group of `pyproject.toml`.
 2. Set `homeassistant` in `hacs.json` (the minimum HA version for users).
-3. `uv lock`, then `scripts/test` and `scripts/lint`.
+3. `uv lock` and `uv sync`, then `scripts/check-ha-constraints`. If it lists mismatches, replace `[tool.uv] constraint-dependencies` with what it prints (dropping pins it no longer lists) and lock again.
+4. `scripts/test` and `scripts/lint`.
+
+Why the constraints: HA pip-installs its own pinned versions (`homeassistant/package_constraints.txt`) into the venv at startup. If `uv.lock` disagrees, every `uv run` and every HA start swap packages back and forth under each other.
 
 ## Elenia Aina API (probed 2026-12-13)
 

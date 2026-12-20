@@ -25,4 +25,8 @@ class AinaEntity(CoordinatorEntity[AinaDataUpdateCoordinator]):
                     coordinator.config_entry.entry_id,
                 ),
             },
+            # Not the entry title (the account email): one fixed, readable name.
+            name="Elenia",
+            manufacturer="Elenia",
+            model="Aina",
         )

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Fail if uv.lock disagrees with the installed Home Assistant's package_constraints.txt.
+# HA installs its pins into the venv at runtime; a mismatch makes HA and `uv run` keep swapping versions.
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+uv run --no-sync python - <<'PY'
+import re, sys, tomllib
+from importlib.resources import files
+from pathlib import Path
+
+text = files("homeassistant").joinpath("package_constraints.txt").read_text()
+norm = lambda n: re.sub(r"[-_.]+", "-", n).lower()  # noqa: E731
+pins = {
+    norm(m[1]): m[2]
+    for line in text.splitlines()
+    if (m := re.match(r"^([A-Za-z0-9_.\-]+)(?:\[[^\]]*\])?==([^\s;#]+)", line.strip()))
+}
+lock = tomllib.loads(Path("uv.lock").read_text())["package"]
+bad = [f'"{p["name"]}=={pins[p["name"]]}",  # lock has {p["version"]}' for p in lock if pins.get(p["name"], p["version"]) != p["version"]]
+if bad:
+    print("uv.lock disagrees with HA's package_constraints.txt; add to [tool.uv] constraint-dependencies:")
+    print("\n".join(bad))
+    sys.exit(1)
+print(f"uv.lock matches HA's package_constraints.txt ({len(pins)} pins)")
+PY

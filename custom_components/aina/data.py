@@ -1,4 +1,4 @@
-"""Custom types for aina."""
+"""Custom types for Elenia Aina."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
-    from homeassistant.loader import Integration
 
     from .api import AinaApiClient
     from .coordinator import AinaDataUpdateCoordinator
@@ -18,8 +17,7 @@ type AinaConfigEntry = ConfigEntry[AinaData]
 
 @dataclass
 class AinaData:
-    """Data for the Elenia Aina integration."""
+    """Runtime data for an Elenia Aina config entry."""
 
     client: AinaApiClient
     coordinator: AinaDataUpdateCoordinator
-    integration: Integration

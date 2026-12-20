@@ -10,6 +10,12 @@
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "remoteUser": "vscode",
 
+  // OrbStack: stable https://ha-aina.orb.local, proxied to HA on 8123
+  "runArgs": [
+    "--label", "dev.orbstack.domains=ha-aina.orb.local",
+    "--label", "dev.orbstack.http-port=8123"
+  ],
+
   "initializeCommand": "mkdir -p ${localEnv:HOME}/.agents",
 
   "mounts": [
